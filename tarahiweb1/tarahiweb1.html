@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحه ورود</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Vazir", sans-serif;
+      background: linear-gradient(135deg, #34d399, #3b82f6);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-box {
+      background-color: #fefefe;
+      padding: 50px;
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      width: 400px;
+      max-width: 90%;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .login-box:hover {
+      transform: translateY(-5px);
+    }
+    .login-box h2 {
+      margin-bottom: 30px;
+      color: #111827;
+      font-size: 28px;
+    }
+    .input-box {
+      margin-bottom: 25px;
+      text-align: right;
+    }
+    .input-box label {
+      display: block;
+      margin-bottom: 8px;
+      color: #374151;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .input-box input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+    .input-box input:focus {
+      border-color: #3b82f6;
+      outline: none;
+    }
+    .login-btn {
+      background-color: #f59e0b;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .login-btn:hover {
+      background-color: #d97706;
+      transform: scale(1.03);
+    }
+    .signup-link {
+      margin-top: 20px;
+      font-size: 15px;
+      color: #374151;
+    }
+    .signup-link a {
+      color: #3b82f6;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>ورود به حساب</h2>
+    <form id="loginForm">
+      <div class="input-box">
+        <label for="username">نام کاربری</label>
+        <input type="text" id="username" placeholder="نام کاربری خود را وارد کنید" required>
+      </div>
+      <div class="input-box">
+        <label for="password">رمز عبور</label>
+        <input type="password" id="password" placeholder="رمز عبور خود را وارد کنید" required>
+      </div>
+      <button type="submit" class="login-btn">ورود</button>
+      <div class="signup-link">
+        حساب ندارید؟ <a id="signupLink">ثبت‌نام کنید</a>
+      </div>
+    </form>
+  </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if (!username || !password) {
+        alert("لطفاً نام کاربری و رمز عبور را وارد کنید.");
+      } else {
+        alert(`خوش آمدی ${username}!`);
+      }
+    });
+    document.getElementById("signupLink").addEventListener("click", function() {
+      alert("به صفحه ثبت‌نام هدایت می‌شوید...");
+      window.location.href = "signup.html";
+    });
+  </script>
+</body>
+</html>
